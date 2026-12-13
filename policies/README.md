@@ -22,7 +22,9 @@ Previews: [desktop](preview-desktop.png), [phone](preview-phone.png).
 
 Apple Cash has no public "pay me" web page. Apple documents sending only through
 Messages, Wallet, or Tap to Cash (https://support.apple.com/105013). The button opens a Messages
-thread to your iMessage email; the payer taps + then Apple Cash. On a computer it may do
+thread to `pay@` your domain, a disposable Fastmail alias added to your Apple Account
+and ticked in Messages → Send & Receive. If it starts getting spam, delete it in Fastmail
+and Apple, add a new one the same way, and update `data-u`. The payer taps + then Apple Cash. On a computer it may do
 nothing useful, so tapping it also shows the address below the buttons for sending from Wallet.
 
 The address is deliberately never in the page source. It sits reversed in two data attributes
