@@ -59,3 +59,8 @@ Open the page, press F12, and look at the Console for "Schedule load failed":
 
 If you ever regenerate the page's blocks in code, see the note in the main README:
 `wp.blocks.serialize()` empties HTML blocks, so this block must be pasted back as raw text.
+
+When editing the script, avoid writing `a < b` (a less-than sign followed by a space). WordPress
+reads it as the start of a tag, stops treating the rest as script, and turns `&&` after it into
+`&#038;&#038;`, which breaks the block with a syntax error (the page then stays on
+"Loading upcoming classes…"). Use `!==`, `Math.min`, or `b > a` instead.

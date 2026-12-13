@@ -152,6 +152,8 @@
 
   if (!d.key || d.key === 'YOUR_API_KEY') { showStatus('Schedule not configured yet.'); return; }
 
+  // NB: WordPress texturizes this script when it is saved. Avoid a bare less-than sign followed by
+  // a space (it is read as a tag) and new double ampersands; see schedule/README.md.
   // Pagination: page 0 is the next `days` days from now; each page after is the following window.
   var days = parseInt(d.days, 10) || 30, pages = parseInt(d.pages, 10) || 6, page = 0, now = new Date();
   function windowFor(n) {
@@ -168,10 +170,10 @@
   function drawNav(w) {
     nav.innerHTML = '';
     var last = new Date(w.to.getTime() - 864e5);
-    nav.appendChild(button('\u2190 Earlier', page > 0, -1));
+    nav.appendChild(button('\u2190 Earlier', page !== 0, -1));
     nav.appendChild(el('span', 'ywp-sched-range',
       fmt(w.from, { month: 'short', day: 'numeric' }) + ' \u2013 ' + fmt(last, { month: 'short', day: 'numeric' })));
-    nav.appendChild(button('Later \u2192', page < pages - 1, 1));
+    nav.appendChild(button('Later \u2192', page !== pages - 1, 1));
   }
   function load(n, scroll) {
     page = n;
@@ -179,7 +181,7 @@
     drawNav(w);
     root.innerHTML = '';
     root.appendChild(el('p', 'ywp-sched-status', 'Loading upcoming classes\u2026'));
-    if (scroll && host.scrollIntoView) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scroll) { if (host.scrollIntoView) host.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     var url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(d.calendar) + '/events?' +
       new URLSearchParams({ key: d.key, singleEvents: 'true', orderBy: 'startTime', timeMin: w.from.toISOString(),
         timeMax: w.to.toISOString(), maxResults: d.max || '50', timeZone: tz }).toString();
