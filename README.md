@@ -53,6 +53,7 @@ All customisation is in the database, not theme files, so Kadence updates are sa
 5. Testimonial.
 6. "Hi, I'm Peter" with headshot.
 7. Upcoming classes: **HTML block** with the Google Calendar iframe (anchor `schedule`).
+   Can be swapped for the no-iframe block in [schedule/](schedule/README.md).
 8. From the blog: core Latest Posts block, 3 columns.
 
 Per-page Kadence settings on Home: title hidden, layout full width, content unboxed,
@@ -74,7 +75,8 @@ vertical padding off.
 - **Add a post:** Posts → Add New. Appears on Blog and in the Home "From the blog" grid.
 - **Add a page:** Pages → Add New, set Transparent Header to Disable in the Kadence
   sidebar, then add to Appearance → Menus → Main if wanted (auto-add is off).
-- **Change the schedule:** edit the Google Calendar; the site embeds it live.
+- **Change the schedule:** edit the Google Calendar; the site shows it live. The no-iframe
+  schedule block and its setup are in [schedule/README.md](schedule/README.md).
 - **Change the booking link:** Home page hero button, plus the Schedule page.
 - **Back up Customizer settings:** Appearance → Kadence → Export Theme Settings.
   Duplicator Pro also runs daily full backups.

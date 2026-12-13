@@ -1,0 +1,156 @@
+<!--
+  yogawithpeter.com — live class schedule (replaces the Google Calendar iframe)
+  Paste this whole file into ONE "Custom HTML" block on the Schedule page
+  (and, if wanted, on Home in place of the iframe block, keeping the anchor "schedule").
+  Before pasting, replace YOUR_API_KEY below. See schedule/README.md for setup.
+-->
+<div id="ywp-schedule" class="ywp-schedule"
+     data-calendar="qbgu5b8hf5lq78i4u525m8bgmo@group.calendar.google.com"
+     data-key="YOUR_API_KEY"
+     data-days="60"
+     data-max="30"
+     data-tz="America/New_York">
+  <p class="ywp-sched-status">Loading upcoming classes…</p>
+  <noscript><p class="ywp-sched-status">
+    <a href="https://calendar.google.com/calendar/embed?src=qbgu5b8hf5lq78i4u525m8bgmo%40group.calendar.google.com&amp;ctz=America%2FNew_York&amp;mode=AGENDA">View the class calendar</a>
+  </p></noscript>
+</div>
+
+<style>
+.ywp-schedule{--ywp-accent:var(--global-palette1,#7A8B6F);--ywp-accent2:var(--global-palette2,#5E6D54);--ywp-ink:var(--global-palette3,#2E2924);--ywp-body:var(--global-palette4,#4A433D);--ywp-muted:var(--global-palette5,#857C73);--ywp-sand:var(--global-palette6,#DED5C8);--ywp-lightsand:var(--global-palette7,#F1EAE0);--ywp-cream:var(--global-palette8,#FAF7F2);--ywp-white:var(--global-palette9,#FFFFFF);max-width:760px;margin:0 auto;color:var(--ywp-body)}
+.ywp-sched-month{font-family:var(--global-heading-font-family,"Playfair Display",Georgia,serif);color:var(--ywp-ink);font-size:1.5rem;font-weight:600;margin:2rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--ywp-sand)}
+.ywp-sched-month:first-child{margin-top:0}
+.ywp-sched-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.ywp-sched-item{display:grid;grid-template-columns:4.25rem 1fr;gap:1rem;align-items:start;background:var(--ywp-white);border:1px solid var(--ywp-sand);border-radius:14px;padding:1rem 1.15rem;margin:0}
+.ywp-sched-date{text-align:center;background:var(--ywp-lightsand);border-radius:10px;padding:.45rem 0 .5rem;line-height:1.1}
+.ywp-sched-dow{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ywp-muted);font-weight:600}
+.ywp-sched-day{display:block;font-family:var(--global-heading-font-family,"Playfair Display",Georgia,serif);font-size:1.6rem;color:var(--ywp-ink);font-weight:600}
+.ywp-sched-body{min-width:0;overflow-wrap:anywhere}
+.ywp-sched-title{font-family:var(--global-heading-font-family,"Playfair Display",Georgia,serif);color:var(--ywp-ink);font-size:1.15rem;font-weight:600;margin:0 0 .2rem;line-height:1.3}
+.ywp-sched-meta{margin:0;font-size:.95rem;color:var(--ywp-body)}
+.ywp-sched-meta+.ywp-sched-meta{margin-top:.15rem}
+.ywp-sched-time{font-weight:600;color:var(--ywp-accent2)}
+.ywp-sched-note{margin:.45rem 0 0;font-size:.9rem;color:var(--ywp-muted)}
+.ywp-sched-tag{display:inline-block;font-family:var(--global-body-font-family,Inter,sans-serif);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:.15rem .6rem;border-radius:40px;margin-left:.4rem;vertical-align:middle;background:var(--ywp-lightsand);color:var(--ywp-accent2)}
+.ywp-sched-tag.is-online{background:var(--ywp-accent);color:var(--ywp-white)}
+.ywp-schedule a{color:var(--ywp-accent2);text-decoration:underline;text-underline-offset:2px}
+.ywp-schedule a:hover{color:var(--ywp-accent)}
+.ywp-sched-status{text-align:center;color:var(--ywp-muted);padding:1.5rem 0;margin:0}
+@media (max-width:520px){.ywp-sched-item{grid-template-columns:3.5rem 1fr;gap:.8rem;padding:.85rem}.ywp-sched-day{font-size:1.35rem}}
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('ywp-schedule');
+  if (!root) return;
+  var d = root.dataset, tz = d.tz || 'America/New_York';
+  var fallback = 'https://calendar.google.com/calendar/embed?src=' + encodeURIComponent(d.calendar) +
+                 '&ctz=' + encodeURIComponent(tz) + '&mode=AGENDA';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : null; }
+  function link(href, text) { var a = el('a', null, text); a.href = href; a.rel = 'noopener'; return a; }
+  function fmt(date, opts) { opts.timeZone = tz; return new Intl.DateTimeFormat('en-US', opts).format(date); }
+  function ymd(date) { return fmt(date, { year: 'numeric', month: '2-digit', day: '2-digit' }); }
+
+  // Description: keep plain text and http(s) links only; never inject Calendar HTML.
+  function renderDescription(html, target) {
+    var doc = new DOMParser().parseFromString('<div>' + html.replace(/<br\s*\/?>/gi, '\n') + '</div>', 'text/html');
+    (function walk(node) {
+      node.childNodes.forEach(function (c) {
+        if (c.nodeType === 3) target.appendChild(document.createTextNode(c.nodeValue));
+        else if (c.nodeName === 'A' && safeUrl(c.getAttribute('href'))) target.appendChild(link(c.getAttribute('href'), c.textContent));
+        else if (c.nodeType === 1 && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.nodeName)) walk(c);
+      });
+    })(doc.body.firstChild);
+  }
+
+  // "Yin Yoga (The Corner Studio Yoga - Medford, MA)" -> title + place, when there is no location field.
+  function splitTitle(summary) {
+    var m = /^(.*?)\s*\(([^()]*,[^()]*)\)\s*$/.exec(summary || '');
+    return m ? { title: m[1], place: m[2] } : { title: summary || 'Class', place: null };
+  }
+
+  function showStatus(msg) {
+    root.innerHTML = '';
+    var p = el('p', 'ywp-sched-status', msg + ' ');
+    p.appendChild(link(fallback, 'See the full calendar.'));
+    root.appendChild(p);
+  }
+
+  function render(items) {
+    root.innerHTML = '';
+    if (!items.length) { showStatus('No classes are scheduled right now.'); return; }
+    var month = null, list = null;
+    items.forEach(function (ev) {
+      var allDay = !ev.start.dateTime;
+      var start = new Date(ev.start.dateTime || ev.start.date + 'T12:00:00');
+      var end = new Date(ev.end.dateTime || ev.end.date + 'T12:00:00');
+      var m = fmt(start, { month: 'long', year: 'numeric' });
+      if (m !== month) {
+        month = m;
+        root.appendChild(el('h3', 'ywp-sched-month', m));
+        list = el('ul', 'ywp-sched-list');
+        root.appendChild(list);
+      }
+      var li = el('li', 'ywp-sched-item');
+      var date = el('div', 'ywp-sched-date');
+      date.appendChild(el('span', 'ywp-sched-dow', fmt(start, { weekday: 'short' })));
+      date.appendChild(el('span', 'ywp-sched-day', fmt(start, { day: 'numeric' })));
+      li.appendChild(date);
+
+      var body = el('div', 'ywp-sched-body');
+      var t = splitTitle(ev.summary);
+      var loc = (ev.location || '').trim();
+      var online = /online|livestream|zoom/i.test(ev.summary || '') || (safeUrl(loc) && !/\n/.test(loc));
+      var h = el('h4', 'ywp-sched-title', t.title.replace(/\s*\(online\)\s*$/i, ''));
+      h.appendChild(el('span', 'ywp-sched-tag' + (online ? ' is-online' : ''), online ? 'Online' : 'In person'));
+      body.appendChild(h);
+
+      var when = el('p', 'ywp-sched-meta');
+      var timeText = allDay ? 'All day' :
+        fmt(start, { hour: 'numeric', minute: '2-digit' }) + ' – ' + fmt(end, { hour: 'numeric', minute: '2-digit' });
+      when.appendChild(el('span', 'ywp-sched-time', timeText));
+      body.appendChild(when);
+
+      var where = el('p', 'ywp-sched-meta');
+      if (safeUrl(loc)) where.appendChild(link(loc, 'Join online'));
+      else if (loc) {
+        var lines = loc.split('\n');
+        where.appendChild(link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.replace(/\n/g, ', ')), lines[0]));
+        if (lines[1]) where.appendChild(document.createTextNode(' · ' + lines.slice(1).join(', ').replace(/,?\s*United States$/, '')));
+      } else if (t.place) where.textContent = t.place;
+      if (where.childNodes.length) body.appendChild(where);
+
+      if (ev.description) {
+        var note = el('p', 'ywp-sched-note');
+        renderDescription(ev.description, note);
+        body.appendChild(note);
+      }
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+  }
+
+  if (!d.key || d.key === 'YOUR_API_KEY') { showStatus('Schedule not configured yet.'); return; }
+  var now = new Date(), until = new Date(now.getTime() + (parseInt(d.days, 10) || 60) * 864e5);
+  var url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(d.calendar) + '/events?' +
+    new URLSearchParams({ key: d.key, singleEvents: 'true', orderBy: 'startTime', timeMin: now.toISOString(),
+      timeMax: until.toISOString(), maxResults: d.max || '30', timeZone: tz }).toString();
+
+  fetch(url)
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      render((data.items || []).filter(function (e) { return e.status !== 'cancelled'; }));
+    })
+    .catch(function (err) {
+      if (window.console) console.warn('Schedule load failed:', err);
+      showStatus('The schedule could not be loaded.');
+    });
+})();
+</script>
