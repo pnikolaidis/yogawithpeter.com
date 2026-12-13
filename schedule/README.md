@@ -1,7 +1,7 @@
 # Schedule block (no iframe)
 
 `schedule-block.html` is a single **Custom HTML** block. On every page load it asks the
-Google Calendar API for the next 60 days of events from the "Yoga with Peter" calendar
+Google Calendar API for the next 30 days of events from the "Yoga with Peter" calendar
 and draws them as cards in the site's palette and fonts (Kadence `--global-paletteN`
 variables, Playfair Display headings, pill badges). No plugin, no iframe.
 
@@ -31,8 +31,9 @@ Previews from the real calendar data: [desktop](preview-desktop.png), [phone](pr
 
 | Attribute | Default | Meaning |
 |---|---|---|
-| `data-days` | `60` | How many days ahead to show |
-| `data-max` | `30` | Maximum events to show |
+| `data-days` | `30` | Days per page. "Earlier" / "Later" buttons step through pages |
+| `data-pages` | `6` | How many pages ahead visitors can go (6 × 30 days ≈ 6 months) |
+| `data-max` | `50` | Maximum events per page |
 | `data-tz` | `America/New_York` | Time zone for the dates and times shown |
 
 If the block is used twice on one page, give the second copy a different `id`; the

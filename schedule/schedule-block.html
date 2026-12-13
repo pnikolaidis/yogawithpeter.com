@@ -7,8 +7,9 @@
 <div id="ywp-schedule" class="ywp-schedule"
      data-calendar="qbgu5b8hf5lq78i4u525m8bgmo@group.calendar.google.com"
      data-key="YOUR_API_KEY"
-     data-days="60"
-     data-max="30"
+     data-days="30"
+     data-pages="6"
+     data-max="50"
      data-tz="America/New_York">
   <p class="ywp-sched-status">Loading upcoming classes…</p>
   <noscript><p class="ywp-sched-status">
@@ -35,15 +36,27 @@
 .ywp-sched-tag.is-online{background:var(--ywp-accent);color:var(--ywp-white)}
 .ywp-schedule a{color:var(--ywp-accent2);text-decoration:underline;text-underline-offset:2px}
 .ywp-schedule a:hover{color:var(--ywp-accent)}
+.ywp-sched-nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:1.5rem 0 0}
+.ywp-sched-range{font-size:.9rem;color:var(--ywp-muted);text-align:center}
+.ywp-schedule .ywp-sched-btn{font:inherit;font-size:.9rem;font-weight:600;padding:.55rem 1.1rem;border-radius:40px;border:1px solid var(--ywp-accent);background:var(--ywp-white);color:var(--ywp-accent2);cursor:pointer;line-height:1.2;box-shadow:none}
+.ywp-schedule .ywp-sched-btn:hover:not(:disabled){background:var(--ywp-accent);color:var(--ywp-white)}
+.ywp-schedule .ywp-sched-btn:disabled{opacity:.35;cursor:default}
 .ywp-sched-status{text-align:center;color:var(--ywp-muted);padding:1.5rem 0;margin:0}
 @media (max-width:520px){.ywp-sched-item{grid-template-columns:3.5rem 1fr;gap:.8rem;padding:.85rem}.ywp-sched-day{font-size:1.35rem}}
 </style>
 
 <script>
 (function () {
-  var root = document.getElementById('ywp-schedule');
-  if (!root) return;
-  var d = root.dataset, tz = d.tz || 'America/New_York';
+  var host = document.getElementById('ywp-schedule');
+  if (!host) return;
+  var d = host.dataset, tz = d.tz || 'America/New_York';
+  // Events go in `root`; the page navigation sits below it in `nav`.
+  host.innerHTML = '';
+  var root = document.createElement('div');
+  var nav = document.createElement('div');
+  nav.className = 'ywp-sched-nav';
+  host.appendChild(root);
+  host.appendChild(nav);
   var fallback = 'https://calendar.google.com/calendar/embed?src=' + encodeURIComponent(d.calendar) +
                  '&ctz=' + encodeURIComponent(tz) + '&mode=AGENDA';
 
@@ -85,7 +98,7 @@
 
   function render(items) {
     root.innerHTML = '';
-    if (!items.length) { showStatus('No classes are scheduled right now.'); return; }
+    if (!items.length) { showStatus('No classes are scheduled in these dates.'); return; }
     var month = null, list = null;
     items.forEach(function (ev) {
       var allDay = !ev.start.dateTime;
@@ -138,19 +151,49 @@
   }
 
   if (!d.key || d.key === 'YOUR_API_KEY') { showStatus('Schedule not configured yet.'); return; }
-  var now = new Date(), until = new Date(now.getTime() + (parseInt(d.days, 10) || 60) * 864e5);
-  var url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(d.calendar) + '/events?' +
-    new URLSearchParams({ key: d.key, singleEvents: 'true', orderBy: 'startTime', timeMin: now.toISOString(),
-      timeMax: until.toISOString(), maxResults: d.max || '30', timeZone: tz }).toString();
 
-  fetch(url)
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (data) {
-      render((data.items || []).filter(function (e) { return e.status !== 'cancelled'; }));
-    })
-    .catch(function (err) {
-      if (window.console) console.warn('Schedule load failed:', err);
-      showStatus('The schedule could not be loaded.');
-    });
+  // Pagination: page 0 is the next `days` days from now; each page after is the following window.
+  var days = parseInt(d.days, 10) || 30, pages = parseInt(d.pages, 10) || 6, page = 0, now = new Date();
+  function windowFor(n) {
+    var from = new Date(now.getTime() + n * days * 864e5);
+    return { from: from, to: new Date(from.getTime() + days * 864e5) };
+  }
+  function button(text, enabled, delta) {
+    var b = el('button', 'ywp-sched-btn', text);
+    b.type = 'button';
+    b.disabled = !enabled;
+    b.addEventListener('click', function () { load(page + delta, true); });
+    return b;
+  }
+  function drawNav(w) {
+    nav.innerHTML = '';
+    var last = new Date(w.to.getTime() - 864e5);
+    nav.appendChild(button('\u2190 Earlier', page > 0, -1));
+    nav.appendChild(el('span', 'ywp-sched-range',
+      fmt(w.from, { month: 'short', day: 'numeric' }) + ' \u2013 ' + fmt(last, { month: 'short', day: 'numeric' })));
+    nav.appendChild(button('Later \u2192', page < pages - 1, 1));
+  }
+  function load(n, scroll) {
+    page = n;
+    var w = windowFor(n);
+    drawNav(w);
+    root.innerHTML = '';
+    root.appendChild(el('p', 'ywp-sched-status', 'Loading upcoming classes\u2026'));
+    if (scroll && host.scrollIntoView) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(d.calendar) + '/events?' +
+      new URLSearchParams({ key: d.key, singleEvents: 'true', orderBy: 'startTime', timeMin: w.from.toISOString(),
+        timeMax: w.to.toISOString(), maxResults: d.max || '50', timeZone: tz }).toString();
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (n !== page) return; // a newer page was requested meanwhile
+        render((data.items || []).filter(function (e) { return e.status !== 'cancelled'; }));
+      })
+      .catch(function (err) {
+        if (window.console) console.warn('Schedule load failed:', err);
+        showStatus('The schedule could not be loaded.');
+      });
+  }
+  load(0, false);
 })();
 </script>
