@@ -45,7 +45,7 @@ pre-payment validity, the 24-hour notice and refund policy, and the waiver PDF l
 Steps:
 1. Pages → Policies → Edit. Insert a Custom HTML block as the **first** block with `policies/pay-block.html`.
 2. Replace `APPLE_CASH_TO`: in `href="sms:…"` use digits with country code (`sms:+16175550100`);
-   in the help text use a readable format. For an email, use `sms:name@example.com`, which also opens iMessage.
+   in the help text use a readable format. If Peter gives an email instead, `sms:name@example.com` is unverified: test it on his iPhone, or show the email as text only and drop the button link.
 3. In the existing "Acceptable forms of payment…" sentence, **unlink** "Cash app (Square)" and
    "ApplePay Cash" (keep the words). Leave the Venmo link and all other text, including the waiver link.
 4. Confirm the page's Kadence setting "Transparent Header" is Disable (it should already be).
