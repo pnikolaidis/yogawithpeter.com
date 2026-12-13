@@ -2,8 +2,10 @@
   yogawithpeter.com — "Pay for class" callout for the TOP of Pages → Policies.
   Paste into ONE "Custom HTML" block placed first on the page.
   Venmo link is the one already on the Policies page.
-  Replace APPLE_CASH_TO (2 places) with the phone number or email your Apple Cash uses,
-  e.g. +16175551234 in the href and (617) 555-1234 in the text.
+  The Apple Cash address is never written in the page: it is stored reversed in two
+  data attributes and assembled only when someone taps the button, so scrapers
+  reading the page source don't find it. To change it, reverse each part
+  (e.g. "peter" -> "retep") and update data-u (name) and data-d (domain).
   The id="pay" lets you share https://yogawithpeter.com/policies/#pay
 -->
 <div id="pay" class="ywp-pay">
@@ -12,9 +14,9 @@
   <p class="ywp-pay-text">Tap a button below to pay for your class.</p>
   <div class="ywp-pay-buttons">
     <a class="ywp-pay-btn is-venmo" href="https://account.venmo.com/u/Peter-Nikolaidis" target="_blank" rel="noopener">Pay with Venmo</a>
-    <a class="ywp-pay-btn is-apple" href="sms:APPLE_CASH_TO">Pay with Apple&nbsp;Cash</a>
+    <a class="ywp-pay-btn is-apple" id="ywp-pay-apple" href="#pay" data-u="retep" data-d="moc.retephtiwagoy">Pay with Apple&nbsp;Cash</a>
   </div>
-  <p class="ywp-pay-help">Apple Cash: on iPhone, the button opens Messages. Tap <strong>+</strong>, then <strong>Apple Cash</strong>.<br>Or send from the Wallet app to <strong>APPLE_CASH_TO</strong>.</p>
+  <p class="ywp-pay-help">Apple Cash: on iPhone, the button opens Messages. Tap <strong>+</strong>, then <strong>Apple Cash</strong>.<br><span id="ywp-pay-addr">Not on an iPhone? Tap the button to show the address to send to from Wallet.</span></p>
   <p class="ywp-pay-small">Cash and Cash App are also accepted. Studio policies are below.</p>
 </div>
 
@@ -33,3 +35,17 @@
 .ywp-pay-small{margin:1rem 0 0;font-size:.85rem;color:var(--global-palette5,#857C73)}
 @media (max-width:520px){.ywp-pay{padding:1.3rem 1.1rem}.ywp-pay-title{font-size:1.45rem}.ywp-pay .ywp-pay-btn{width:100%}}
 </style>
+
+<script>
+(function () {
+  var b = document.getElementById('ywp-pay-apple');
+  if (!b) return;
+  function rev(s) { return s.split('').reverse().join(''); }
+  b.addEventListener('click', function () {
+    var a = rev(b.dataset.u) + '@' + rev(b.dataset.d);
+    b.href = 'sms:' + a;
+    var t = document.getElementById('ywp-pay-addr');
+    if (t) { t.textContent = 'Or send from the Wallet app to '; var s = document.createElement('strong'); s.textContent = a; t.appendChild(s); t.appendChild(document.createTextNode('.')); }
+  });
+})();
+</script>

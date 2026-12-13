@@ -18,8 +18,8 @@ Paste the **whole** file. It has its own `<style>` and `<script>`.
 1. **Google API key** for the schedule. Peter creates it in Google Cloud Console (steps in
    `schedule/README.md`). It must be restricted to the websites `https://yogawithpeter.com/*` and
    `https://www.yogawithpeter.com/*`, and to the Google Calendar API, **before** it goes on the page.
-2. **Apple Cash phone number or email** for the Policies block (`APPLE_CASH_TO`, two places).
-   It is not anywhere in the repo or on the current site.
+2. ~~Apple Cash address~~: done. Peter chose his iMessage email, assembled on tap only
+   (never in page source). His phone number must not be published.
 
 ## How to paste a block reliably
 
@@ -44,8 +44,8 @@ pre-payment validity, the 24-hour notice and refund policy, and the waiver PDF l
 
 Steps:
 1. Pages → Policies → Edit. Insert a Custom HTML block as the **first** block with `policies/pay-block.html`.
-2. Replace `APPLE_CASH_TO`: in `href="sms:…"` use digits with country code (`sms:+16175550100`);
-   in the help text use a readable format. If Peter gives an email instead, `sms:name@example.com` is unverified: test it on his iPhone, or show the email as text only and drop the button link.
+2. Nothing to replace: the Apple Cash address is built into the block (reversed, assembled on tap).
+   `sms:<email>` is untested: ask Peter to tap it on his iPhone.
 3. In the existing "Acceptable forms of payment…" sentence, **unlink** "Cash app (Square)" and
    "ApplePay Cash" (keep the words). Leave the Venmo link and all other text, including the waiver link.
 4. Confirm the page's Kadence setting "Transparent Header" is Disable (it should already be).

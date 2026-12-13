@@ -11,9 +11,8 @@ Previews: [desktop](preview-desktop.png), [phone](preview-phone.png).
 1. WordPress → Pages → Policies → Edit.
 2. Click above the first block, add a **Custom HTML** block, and paste all of `pay-block.html`.
    The Venmo button already uses the page's current link, `https://account.venmo.com/u/Peter-Nikolaidis`.
-3. Replace `APPLE_CASH_TO` in **both** places with the phone number (or email) your Apple Cash
-   receives at: digits with country code in the `sms:` link (e.g. `sms:+16175550100`), and
-   however you like it written in the help line.
+3. Nothing to fill in: the Apple Cash address (your iMessage email) is already in the block,
+   stored reversed in `data-u` / `data-d` and assembled only on tap (see below).
 4. In the existing "Acceptable forms of payment" sentence, remove the links on
    "Cash app (Square)" and "ApplePay Cash". They go to `cash.app/` and `apple.com/apple-cash/`,
    which are the companies' home pages, not to you.
@@ -23,8 +22,13 @@ Previews: [desktop](preview-desktop.png), [phone](preview-phone.png).
 
 Apple Cash has no public "pay me" web page. Apple documents sending only through
 Messages, Wallet, or Tap to Cash (https://support.apple.com/105013). The button opens a Messages
-thread to your number; the payer taps + then Apple Cash. On a computer it does
-nothing useful, so the number is also printed below the buttons.
+thread to your iMessage email; the payer taps + then Apple Cash. On a computer it may do
+nothing useful, so tapping it also shows the address below the buttons for sending from Wallet.
+
+The address is deliberately never in the page source. It sits reversed in two data attributes
+and a few lines of JavaScript put it together only when someone taps the button, so scrapers
+that read pages don't collect it. Your phone number is not used anywhere.
+To change it, reverse the name and domain and update `data-u` and `data-d`.
 
 ### Cash App (optional)
 
