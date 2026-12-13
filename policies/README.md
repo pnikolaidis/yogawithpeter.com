@@ -9,13 +9,28 @@ Previews: [desktop](preview-desktop.png), [phone](preview-phone.png).
 ## Install (about 5 minutes)
 
 1. WordPress → Pages → Policies → Edit.
-2. Copy the current Venmo and Apple Pay link addresses from the page (select the link,
-   click the link icon, copy the URL). A Venmo link looks like `https://venmo.com/u/Username`.
-3. Click above the first block, add a **Custom HTML** block, and paste all of `pay-block.html`.
-4. Replace `VENMO_URL` and `APPLE_PAY_URL` with the two links from step 2.
-5. Optional: delete or shorten the old payment paragraph lower on the page so there is one
-   clear place to pay.
-6. Update, then open the page on your phone and tap both buttons to check them.
+2. Click above the first block, add a **Custom HTML** block, and paste all of `pay-block.html`.
+   The Venmo button already uses the page's current link, `https://account.venmo.com/u/Peter-Nikolaidis`.
+3. Replace `APPLE_CASH_TO` in **both** places with the phone number (or email) your Apple Cash
+   receives at: digits with country code in the `sms:` link (e.g. `sms:+16175550100`), and
+   however you like it written in the help line.
+4. In the existing "Acceptable forms of payment" sentence, remove the links on
+   "Cash app (Square)" and "ApplePay Cash". They go to `cash.app/` and `apple.com/apple-cash/`,
+   which are the companies' home pages, not to you.
+5. Update, then open the page on your iPhone and tap both buttons to check them.
+
+### Why Apple Cash isn't a normal link
+
+Apple Cash has no public "pay me" web page. Apple documents sending only through
+Messages, Wallet, or Tap to Cash (https://support.apple.com/105013). The button opens a Messages
+thread to your number; the payer taps + then Apple Cash. On a computer it does
+nothing useful, so the number is also printed below the buttons.
+
+### Cash App (optional)
+
+If you have a $Cashtag, Cash App gives you a public pay link at `https://cash.app/$yourcashtag`
+(https://cash.app/help/3123). Add a third button by copying the Venmo `<a>` line and changing
+the link and text.
 
 ## Give Ascension the direct link
 

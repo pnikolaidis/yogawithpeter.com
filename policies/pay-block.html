@@ -1,18 +1,21 @@
 <!--
   yogawithpeter.com — "Pay for class" callout for the TOP of Pages → Policies.
   Paste into ONE "Custom HTML" block placed first on the page.
-  Replace VENMO_URL and APPLE_PAY_URL with the links already on the Policies page.
+  Venmo link is the one already on the Policies page.
+  Replace APPLE_CASH_TO (2 places) with the phone number or email your Apple Cash uses,
+  e.g. +16175551234 in the href and (617) 555-1234 in the text.
   The id="pay" lets you share https://yogawithpeter.com/policies/#pay
 -->
 <div id="pay" class="ywp-pay">
   <p class="ywp-pay-eyebrow">Paying for class</p>
-  <h2 class="ywp-pay-title">Pay with Venmo or Apple&nbsp;Pay</h2>
+  <h2 class="ywp-pay-title">Pay with Venmo or Apple&nbsp;Cash</h2>
   <p class="ywp-pay-text">Tap a button below to pay for your class.</p>
   <div class="ywp-pay-buttons">
-    <a class="ywp-pay-btn is-venmo" href="VENMO_URL" target="_blank" rel="noopener">Pay with Venmo</a>
-    <a class="ywp-pay-btn is-apple" href="APPLE_PAY_URL" target="_blank" rel="noopener">Pay with Apple&nbsp;Pay</a>
+    <a class="ywp-pay-btn is-venmo" href="https://account.venmo.com/u/Peter-Nikolaidis" target="_blank" rel="noopener">Pay with Venmo</a>
+    <a class="ywp-pay-btn is-apple" href="sms:APPLE_CASH_TO">Pay with Apple&nbsp;Cash</a>
   </div>
-  <p class="ywp-pay-small">Studio policies are below.</p>
+  <p class="ywp-pay-help">Apple Cash: on iPhone, the button opens Messages. Tap <strong>+</strong>, then <strong>Apple Cash</strong>.<br>Or send from the Wallet app to <strong>APPLE_CASH_TO</strong>.</p>
+  <p class="ywp-pay-small">Cash and Cash App are also accepted. Studio policies are below.</p>
 </div>
 
 <style>
@@ -25,6 +28,8 @@
 .ywp-pay .ywp-pay-btn:hover,.ywp-pay .ywp-pay-btn:focus{filter:brightness(1.08);transform:translateY(-1px)}
 .ywp-pay .ywp-pay-btn.is-venmo{background:var(--global-palette1,#7A8B6F);color:#fff}
 .ywp-pay .ywp-pay-btn.is-apple{background:var(--global-palette3,#2E2924);color:#fff}
+.ywp-pay-help{margin:1rem auto 0;max-width:34rem;font-size:.9rem;color:var(--global-palette4,#4A433D)}
+.ywp-pay-help strong{white-space:nowrap}
 .ywp-pay-small{margin:1rem 0 0;font-size:.85rem;color:var(--global-palette5,#857C73)}
 @media (max-width:520px){.ywp-pay{padding:1.3rem 1.1rem}.ywp-pay-title{font-size:1.45rem}.ywp-pay .ywp-pay-btn{width:100%}}
 </style>
