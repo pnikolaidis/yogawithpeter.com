@@ -30,6 +30,7 @@ All customisation is in the database, not theme files, so Kadence updates are sa
 | Footer text | Customize → Footer → Footer HTML |
 | Calendar feed | Google Calendar `qbgu5b8hf5lq78i4u525m8bgmo@group.calendar.google.com` |
 | Booking link | https://calendly.com/paradigmpetern/60minyoga |
+| Payment buttons | Top of Pages → Policies (Custom HTML block, anchor `pay`); see [policies/README.md](policies/README.md) |
 
 ## Design tokens (set in Customizer → Colors / Typography)
 

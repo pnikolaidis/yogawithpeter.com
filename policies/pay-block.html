@@ -1,0 +1,51 @@
+<!--
+  yogawithpeter.com — "Pay for class" callout for the TOP of Pages → Policies.
+  Paste into ONE "Custom HTML" block placed first on the page.
+  Venmo link is the one already on the Policies page.
+  The Apple Cash address is never written in the page: it is stored reversed in two
+  data attributes and assembled only when someone taps the button, so scrapers
+  reading the page source don't find it. To change it, reverse each part
+  (e.g. "peter" -> "retep") and update data-u (name) and data-d (domain).
+  The id="pay" lets you share https://yogawithpeter.com/policies/#pay
+-->
+<div id="pay" class="ywp-pay">
+  <p class="ywp-pay-eyebrow">Paying for class</p>
+  <h2 class="ywp-pay-title">Pay with Venmo or Apple&nbsp;Cash</h2>
+  <p class="ywp-pay-text">Tap a button below to pay for your class.</p>
+  <div class="ywp-pay-buttons">
+    <a class="ywp-pay-btn is-venmo" href="https://account.venmo.com/u/Peter-Nikolaidis" target="_blank" rel="noopener">Pay with Venmo</a>
+    <a class="ywp-pay-btn is-apple" id="ywp-pay-apple" href="#pay" data-u="retep" data-d="moc.retephtiwagoy">Pay with Apple&nbsp;Cash</a>
+  </div>
+  <p class="ywp-pay-help">Apple Cash: on iPhone, the button opens Messages. Tap <strong>+</strong>, then <strong>Apple Cash</strong>.<br><span id="ywp-pay-addr">Not on an iPhone? Tap the button to show the address to send to from Wallet.</span></p>
+  <p class="ywp-pay-small">Cash and Cash App are also accepted. Studio policies are below.</p>
+</div>
+
+<style>
+.ywp-pay{scroll-margin-top:6rem;background:var(--global-palette7,#F1EAE0);border:1px solid var(--global-palette6,#DED5C8);border-left:6px solid var(--global-palette1,#7A8B6F);border-radius:16px;padding:1.6rem 1.6rem 1.4rem;margin:0 0 2.5rem;text-align:center}
+.ywp-pay-eyebrow{margin:0 0 .3rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--global-palette2,#5E6D54)}
+.ywp-pay-title{margin:0 0 .5rem;font-family:var(--global-heading-font-family,"Playfair Display",Georgia,serif);color:var(--global-palette3,#2E2924);font-size:1.75rem;line-height:1.25}
+.ywp-pay-text{margin:0 auto 1.2rem;max-width:34rem;color:var(--global-palette4,#4A433D)}
+.ywp-pay-buttons{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.ywp-pay .ywp-pay-btn{display:inline-block;min-width:13rem;padding:.9rem 1.6rem;border-radius:40px;font-weight:600;font-size:1.05rem;text-decoration:none;text-align:center;transition:transform .1s,filter .15s}
+.ywp-pay .ywp-pay-btn:hover,.ywp-pay .ywp-pay-btn:focus{filter:brightness(1.08);transform:translateY(-1px)}
+.ywp-pay .ywp-pay-btn.is-venmo{background:var(--global-palette1,#7A8B6F);color:#fff}
+.ywp-pay .ywp-pay-btn.is-apple{background:var(--global-palette3,#2E2924);color:#fff}
+.ywp-pay-help{margin:1rem auto 0;max-width:34rem;font-size:.9rem;color:var(--global-palette4,#4A433D)}
+.ywp-pay-help strong{white-space:nowrap}
+.ywp-pay-small{margin:1rem 0 0;font-size:.85rem;color:var(--global-palette5,#857C73)}
+@media (max-width:520px){.ywp-pay{padding:1.3rem 1.1rem}.ywp-pay-title{font-size:1.45rem}.ywp-pay .ywp-pay-btn{width:100%}}
+</style>
+
+<script>
+(function () {
+  var b = document.getElementById('ywp-pay-apple');
+  if (!b) return;
+  function rev(s) { return s.split('').reverse().join(''); }
+  b.addEventListener('click', function () {
+    var a = rev(b.dataset.u) + '@' + rev(b.dataset.d);
+    b.href = 'sms:' + a;
+    var t = document.getElementById('ywp-pay-addr');
+    if (t) { t.textContent = 'Or send from the Wallet app to '; var s = document.createElement('strong'); s.textContent = a; t.appendChild(s); t.appendChild(document.createTextNode('.')); }
+  });
+})();
+</script>
