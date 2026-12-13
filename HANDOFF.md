@@ -1,5 +1,7 @@
 # Handoff: publishing the Schedule and Policies changes (written 2026-12-13)
 
+**Status 2026-12-13: both changes are live and both PRs merged.** Kept for reference.
+
 For the Claude session on Peter's Mac that drives his browser. Nothing in this repo deploys:
 the live site is WordPress at https://yogawithpeter.com/wp-admin/, and every change below is made
 there by hand. Read [README.md](README.md) first for the site stack and gotchas.
@@ -45,7 +47,7 @@ pre-payment validity, the 24-hour notice and refund policy, and the waiver PDF l
 Steps:
 1. Pages → Policies → Edit. Insert a Custom HTML block as the **first** block with `policies/pay-block.html`.
 2. Nothing to replace: the Apple Cash address is built into the block (reversed, assembled on tap).
-   `sms:<email>` is untested: ask Peter to tap it on his iPhone.
+   `sms:<email>` tested by Peter on his iPhone 2026-12-13: works.
 3. In the existing "Acceptable forms of payment…" sentence, **unlink** "Cash app (Square)" and
    "ApplePay Cash" (keep the words). Leave the Venmo link and all other text, including the waiver link.
 4. Confirm the page's Kadence setting "Transparent Header" is Disable (it should already be).
